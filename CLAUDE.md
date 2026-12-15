@@ -66,7 +66,7 @@ lawn help             # Display help information
 
 - UniFiProtectClient class: Handles authentication, video export, frame extraction
 - Fetches missing snapshots by walking backward through UniFi recordings
-- Smart backfill: Stops after N consecutive days of no data (configurable)
+- Smart backfill: stops at the first day with no recordings once three consecutive slots have failed (see Snapshot Capture Process)
 - Generates time-lapse videos using ffmpeg with auto-detected resolution
 - Progress tracking with `[n/total]` display
 
@@ -180,7 +180,7 @@ User data lives outside the repo, in `~/lawn-lapse/` by default (override with
 - Prompts for first camera selection
 - Offers "Add another camera?" after each selection
 - Auto-generates camera slugs from names (e.g., "Front Yard" → "front-yard")
-- Creates per-camera directories: `snapshots/<slug>/` and `timelapses/<slug>/`
+- Creates per-camera directories: `snapshots/<slug>/` and `videos/<slug>/` under the base directory
 - Preserves existing camera configs when re-running setup
 
 **Capture Pipeline (capture-and-timelapse.js:main)**:
@@ -200,7 +200,7 @@ User data lives outside the repo, in `~/lawn-lapse/` by default (override with
 ### Snapshot Capture Process
 
 1. **Historical Backfill**: On first run or when gaps detected, walks backward day by day
-2. **Smart Stopping**: Stops after 7 consecutive days with no recordings (configurable)
+2. **Smart Stopping**: at the end of a day with no recordings, stops after three consecutive failed or 404 slots, or once `history.stopAfterConsecutiveNoData` (default 7) consecutive slots returned no data. That limit counts slots, not days, so the three-failure rule usually ends backfill first. A failed controller login aborts the camera at once
 3. **Duplicate Prevention**: Checks existing files before fetching
 4. **Video Export**: Fetches 1-second video clip from UniFi, extracts first frame with ffmpeg
 5. **Filename Format**: `YYYY-MM-DD_HHMM.jpg` (e.g., `2024-01-15_1200.jpg`)
@@ -225,7 +225,7 @@ User data lives outside the repo, in `~/lawn-lapse/` by default (override with
 
 - Uses username/password (stored in lawn.config.json)
 - Connection caching to avoid repeated authentication
-- UniFi Protect API via the unifi-protect library (5.x, via `ProtectClient`; its pinned `undici` is overridden in package.json to a patched release)
+- UniFi Protect API via the unifi-protect library (5.7.3 or later, via `ProtectClient`; that release pins a patched `undici`, so no override is needed)
 
 ## Development Notes
 
@@ -233,7 +233,6 @@ User data lives outside the repo, in `~/lawn-lapse/` by default (override with
 - **Node Version**: Requires Node.js 22.20+ (package.json engines, set by unifi-protect 5's floor); CI tests 22 and 24
 - **External Dependencies**: ffmpeg must be installed on system (not npm package)
 - **Testing**: Basic smoke tests with `node --test` and syntax checks with `node --check`
-- **Error Handling**: Stops after 10 consecutive failures to prevent infinite loops
 - **Verbose Mode**: Add `-v` or `--verbose` flag to see detailed ffmpeg output and debug logs
 
 ## Common Workflows

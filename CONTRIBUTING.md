@@ -39,15 +39,17 @@ Be respectful and constructive in all interactions. We're all here to build some
 3. **Test your changes**:
 
    ```bash
-   npm run capture  # Test capture functionality
-   npx lawn-lapse status   # Check system status
+   npm test                 # unit tests and syntax checks
+   node lawn-lapse.js status
+   npm run capture          # a real capture against your controller
    ```
 
-4. **Format and lint**:
+4. **Format and lint** (the pre-push hook and CI run the same checks):
 
    ```bash
-   npx prettier --write "*.js"
-   npx eslint "*.js" --fix
+   npm run format
+   npm run lint
+   npm run lint:check && npm run format:check
    ```
 
 5. **Commit with a clear message**:
@@ -70,26 +72,24 @@ Be respectful and constructive in all interactions. We're all here to build some
    cd lawn-lapse
    ```
 
-2. Install dependencies:
+2. Install dependencies (Node.js 22.20 or later; this also installs the pre-push hook):
 
    ```bash
    npm install
    ```
 
-3. Copy `.env.example` to `.env.local` and configure
-
-4. Run setup:
+3. Run setup, which writes `~/lawn-lapse/lawn.config.json` (set `LAWN_LAPSE_CONFIG_DIR` to use another directory, for example a scratch one while developing):
    ```bash
-   npx lawn-lapse
+   node lawn-lapse.js
    ```
+   With a scratch directory, decline the offer to set up automatic captures: setup would replace your real cron job with one that ignores `LAWN_LAPSE_CONFIG_DIR` (see issue #36).
 
 ## Code Guidelines
 
 ### JavaScript Style
 
-- Use ES6+ features (async/await, arrow functions, etc.)
-- Use single quotes for strings
-- Max line width: 100 characters
+- ES modules (`import`/`export`), async/await
+- Prettier's defaults decide formatting (double quotes, 80-column lines); don't format by hand
 - Use meaningful variable names
 
 ### Git Commits
@@ -99,6 +99,8 @@ Be respectful and constructive in all interactions. We're all here to build some
 - Reference issues when relevant (#123)
 
 ### Testing
+
+Tests live in `tests/` and run with `node --test`. Point `LAWN_LAPSE_CONFIG_DIR` at a temporary directory in any test that touches configuration or snapshots.
 
 Before submitting:
 
@@ -113,7 +115,7 @@ Before submitting:
 - Passwords or usernames
 - API tokens or cookies
 - IP addresses or hostnames
-- Any `.env` files
+- `lawn.config.json` or any `.env` files
 
 If you accidentally commit sensitive data:
 
