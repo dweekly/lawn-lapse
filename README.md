@@ -124,7 +124,7 @@ On first run, `lawn` will guide you through:
 
 ### Configuration File
 
-Settings are stored in `lawn.config.json`:
+Settings are stored in `~/lawn-lapse/lawn.config.json`:
 
 ```json
 {
@@ -143,15 +143,15 @@ Settings are stored in `lawn.config.json`:
     {
       "id": "abc123",
       "name": "Front Yard",
-      "snapshotDir": "./snapshots/front-yard",
-      "timelapseDir": "./timelapses/front-yard",
+      "snapshotDir": "~/lawn-lapse/snapshots/front-yard",
+      "timelapseDir": "~/lawn-lapse/videos/front-yard",
       "video": { "fps": 24, "quality": 1, "interpolate": true }
     },
     {
       "id": "def456",
       "name": "Back Yard",
-      "snapshotDir": "./snapshots/back-yard",
-      "timelapseDir": "./timelapses/back-yard",
+      "snapshotDir": "~/lawn-lapse/snapshots/back-yard",
+      "timelapseDir": "~/lawn-lapse/videos/back-yard",
       "video": { "fps": 24, "quality": 1, "interpolate": true }
     }
   ]
@@ -208,12 +208,11 @@ lawn status
 
 Shows:
 
-- Total snapshots collected
+- Snapshots collected per camera
 - Date range of footage
 - Gap detection in sequence
 - Time-lapse videos generated
 - Cron job status
-- Last capture time
 
 ### Example Output
 
@@ -226,8 +225,8 @@ Shows:
 
 📹 Front Yard (abc123)
 ------------------------------------------------------------
-  Snapshots: ./snapshots/front-yard
-  Timelapses: ./timelapses/front-yard
+  Snapshots: ~/lawn-lapse/snapshots/front-yard
+  Videos: ~/lawn-lapse/videos/front-yard
 
   📸 Snapshots: 45 at 12:00
      Range: 2024-01-01 to 2024-02-14
@@ -239,8 +238,8 @@ Shows:
 
 📹 Back Yard (def456)
 ------------------------------------------------------------
-  Snapshots: ./snapshots/back-yard
-  Timelapses: ./timelapses/back-yard
+  Snapshots: ~/lawn-lapse/snapshots/back-yard
+  Videos: ~/lawn-lapse/videos/back-yard
 
   📸 Snapshots: 42 at 12:00
      Range: 2024-01-04 to 2024-02-14
@@ -318,12 +317,14 @@ npm run lint
 
 ### Project Documents
 
-- [CHANGELOG.md](CHANGELOG.md): user-facing changes per release (fresh as of 2026-09-25)
-- [ROADMAP.md](ROADMAP.md): stack-ranked next steps (fresh as of 2026-09-25)
-- [API.md](API.md): programmatic API reference (fresh as of 2025-11-05, not re-verified)
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to report issues and submit changes (fresh as of 2025-09-18, not re-verified)
-- [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md): orientation for coding agents (fresh as of 2026-09-25)
-- [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): project policies
+- [Changelog](CHANGELOG.md): user-facing changes in each release. (updated 2026-12-15; update when: a release is cut or a user-visible change lands on main)
+- [Roadmap](ROADMAP.md): stack-ranked work not yet started, plus deliberate shortcuts. (updated 2026-12-15; update when: an item ships, is dropped, or new work is planned)
+- [API reference](API.md): the functions the modules export for scripting, and the one environment variable. (updated 2026-12-15; update when: an export in lawn-lapse.js, config.js or scheduling.js is added, removed or changes signature)
+- [Contributing](CONTRIBUTING.md): how to report issues, set up a clone, and submit a pull request. (updated 2026-12-15; update when: the npm scripts, hooks, Node version or PR process change)
+- [Agent guidelines](AGENTS.md): repository orientation for coding agents (layout, commands, style). (updated 2026-12-15; update when: the module layout, npm scripts or Node version change)
+- [Claude Code guide](CLAUDE.md): architecture, config schema and workflows for Claude Code sessions. (updated 2026-12-15; update when: a module, the config schema or a CLI command changes)
+- [Security policy](SECURITY.md): supported versions and where to report a vulnerability. (updated 2025-09-13; update when: the supported versions or the reporting contact change)
+- [Code of conduct](CODE_OF_CONDUCT.md): the Contributor Covenant community standards. (updated 2025-09-13; update when: a new Covenant version is adopted)
 
 ## 📝 API Documentation
 

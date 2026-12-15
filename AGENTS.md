@@ -10,7 +10,7 @@
 - `npm run lint` applies ESLint rules with autofix; `npm run lint:check` and `npm run format:check` check without changing files.
 - `npm run format` runs Prettier across the repo; use before opening a PR.
 - `npm test` runs Node's built-in test runner against `tests/` and still performs syntax checks on the entry points.
-  Install dependencies with `npm install` and verify you are on Node 20.12 or later, per `package.json`. `npm install` also installs a pre-push hook that runs lint, format and tests.
+  Install dependencies with `npm install` and verify you are on Node 22.20 or later, per `package.json`. `npm install` also installs a pre-push hook that runs lint, format and tests.
 
 ## Coding Style & Naming Conventions
 
