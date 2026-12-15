@@ -69,6 +69,19 @@ test("status separates the scheduled time from leftover snapshots", async () => 
   assert.match(stdout, /Snapshots: 3 \(2 at 12:00\)/);
 });
 
+test("status pads the scheduled hour and finds gaps in scheduled captures", async () => {
+  const stdout = await runStatus(
+    { mode: "fixed-time", fixedTimes: ["9:00"] },
+    // 01-02 has only a leftover 07:00 frame, so the 09:00 series has a gap
+    ["2026-01-01_0900.jpg", "2026-01-02_0700.jpg", "2026-01-03_0900.jpg"],
+    [],
+  );
+
+  assert.match(stdout, /Snapshots: 3 \(2 at 9:00\)/);
+  assert.match(stdout, /1 gap\(s\)/);
+  assert.match(stdout, /2026-01-01 to 2026-01-03 \(1 days\)/);
+});
+
 test("status counts every slot and full timelapses for an interval schedule", async () => {
   const snapshots = [];
   for (const day of ["2026-01-01", "2026-01-02"]) {

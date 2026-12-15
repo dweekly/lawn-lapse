@@ -685,6 +685,13 @@ async function runStatus() {
     fixedTimes.length === 1
       ? fixedTimes[0]
       : null;
+  // Snapshot files name the slot as HHMM, so "9:00" is "0900"
+  const singleSlot = singleTime
+    ? singleTime
+        .split(":")
+        .map((n) => String(parseInt(n, 10)).padStart(2, "0"))
+        .join("")
+    : null;
 
   // Show per-camera status
   console.log(`\n📷 Cameras (${cameras.length} configured):`);
@@ -712,11 +719,10 @@ async function runStatus() {
         const lastDate = jpgFiles[jpgFiles.length - 1].split("_")[0];
 
         // Other times can be left over from an earlier schedule
-        const atTime = singleTime
-          ? jpgFiles.filter((f) =>
-              f.endsWith(`_${singleTime.replace(":", "")}.jpg`),
-            ).length
-          : jpgFiles.length;
+        const scheduled = singleSlot
+          ? jpgFiles.filter((f) => f.endsWith(`_${singleSlot}.jpg`))
+          : jpgFiles;
+        const atTime = scheduled.length;
         console.log(
           singleTime && atTime === jpgFiles.length
             ? `\n  📸 Snapshots: ${atTime} at ${singleTime}`
@@ -726,8 +732,8 @@ async function runStatus() {
         );
         console.log(`     Range: ${firstDate} to ${lastDate}`);
 
-        // Check for gaps
-        const dates = [...new Set(jpgFiles.map((f) => f.split("_")[0]))];
+        // Check for gaps in the scheduled captures
+        const dates = [...new Set(scheduled.map((f) => f.split("_")[0]))];
         const gaps = [];
         for (let i = 1; i < dates.length; i++) {
           const curr = new Date(dates[i]);
