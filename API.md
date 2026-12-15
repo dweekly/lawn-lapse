@@ -26,11 +26,13 @@ The capture process exits non-zero if any camera failed, so a rejection from `ru
 | `loadConfig()`          | Returns the configuration with defaults applied. If none exists, migrates a legacy `.env.local` if there is one, else writes a default file. |
 | `loadConfigIfExists()`  | Same, but returns `null` instead of writing a default file.                                                                                  |
 | `saveConfig(config)`    | Writes a complete configuration object.                                                                                                      |
-| `updateConfig(mutator)` | Loads, passes a copy to `mutator`, saves and returns the result. Use this for changes.                                                       |
+| `updateConfig(mutator)` | Loads, passes a copy to `mutator`, saves and returns the result. Use this for changes; see the note below.                                   |
 | `getBaseDir()`          | The base directory described above.                                                                                                          |
 | `getConfigPath()`       | Path of `lawn.config.json`.                                                                                                                  |
 | `createDefaultConfig()` | A fresh default configuration (not saved).                                                                                                   |
 | `applyDefaults(config)` | Fills missing fields with defaults.                                                                                                          |
+
+Pass a synchronous `mutator` that changes the draft and returns nothing. A truthy return value replaces the whole configuration, so an arrow function with an expression body (`(d) => (d.x = 1)`) or an `async` function overwrites the file.
 
 ```javascript
 import { updateConfig } from "./config.js";
@@ -56,4 +58,4 @@ Functions over the `schedule` section of the configuration. `location` is `{ lat
 
 ## Capturing outside the CLI
 
-The capture engine in `capture-and-timelapse.js` exports nothing. Run it as a process (`node capture-and-timelapse.js`, or `runCapture()`), or let `lawn cron` schedule it. To rebuild videos from existing snapshots without contacting the controller, run `node generate-videos-only.js`.
+The capture engine in `capture-and-timelapse.js` exports nothing. Run it as a process (`node capture-and-timelapse.js`, or `runCapture()`), or let `lawn cron` schedule it. `node generate-videos-only.js` rebuilds videos from existing snapshots without contacting the controller, but only the per-day and `full-timelapse_*` videos for days with three or more snapshots. It does not rebuild the timelapse of a once-a-day schedule (see issue #35).

@@ -143,20 +143,22 @@ Settings are stored in `~/lawn-lapse/lawn.config.json`:
     {
       "id": "abc123",
       "name": "Front Yard",
-      "snapshotDir": "~/lawn-lapse/snapshots/front-yard",
-      "timelapseDir": "~/lawn-lapse/videos/front-yard",
+      "snapshotDir": "/Users/you/lawn-lapse/snapshots/front-yard",
+      "timelapseDir": "/Users/you/lawn-lapse/videos/front-yard",
       "video": { "fps": 24, "quality": 1, "interpolate": true }
     },
     {
       "id": "def456",
       "name": "Back Yard",
-      "snapshotDir": "~/lawn-lapse/snapshots/back-yard",
-      "timelapseDir": "~/lawn-lapse/videos/back-yard",
+      "snapshotDir": "/Users/you/lawn-lapse/snapshots/back-yard",
+      "timelapseDir": "/Users/you/lawn-lapse/videos/back-yard",
       "video": { "fps": 24, "quality": 1, "interpolate": true }
     }
   ]
 }
 ```
+
+Setup writes absolute paths. If you edit them by hand, use a full path: `~` is not expanded.
 
 > ⚠️ **Security Note**: Keep `lawn.config.json` secure and never commit it to version control
 

@@ -82,6 +82,7 @@ Be respectful and constructive in all interactions. We're all here to build some
    ```bash
    node lawn-lapse.js
    ```
+   With a scratch directory, decline the offer to set up automatic captures: setup would replace your real cron job with one that ignores `LAWN_LAPSE_CONFIG_DIR` (see issue #36).
 
 ## Code Guidelines
 
