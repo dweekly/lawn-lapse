@@ -32,6 +32,8 @@ The capture process exits non-zero if any camera failed, so a rejection from `ru
 | `createDefaultConfig()` | A fresh default configuration (not saved).                                                                                                   |
 | `applyDefaults(config)` | Fills missing fields with defaults.                                                                                                          |
 
+`loadConfig`, `loadConfigIfExists`, `saveConfig` and `updateConfig` are async and return promises; the other four are synchronous.
+
 Pass a synchronous `mutator` that changes the draft and returns nothing. A truthy return value replaces the whole configuration, so an arrow function with an expression body (`(d) => (d.x = 1)`) or an `async` function overwrites the file.
 
 ```javascript
