@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **`lawn status` showed "Directory not accessible"** for every camera since 0.4.x, even when snapshots and videos existed; it now reports snapshot counts, gaps and the latest timelapse again
+- **`lawn status` showed "Directory not accessible"** for every camera since 0.4.x, even when snapshots and videos existed; it now reports snapshot counts, gaps and the latest timelapse again, counting every capture slot (interval and sunrise schedules included, with the scheduled time's share shown separately when older snapshots are present) and `full-timelapse_*` videos
 - **Security**: `unifi-protect` 5.7.3 or later is now required, which pins the patched `undici` 8.14.1, so `npm install -g` gets it too; the `undici` override is no longer needed and is removed. Clears advisories including a TLS certificate-validation bypass
 
 ### Development
