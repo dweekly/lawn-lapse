@@ -699,7 +699,7 @@ async function runStatus() {
 
     // Check snapshots
     try {
-      const files = await fs.readdir(camera.snapshotDir);
+      const files = await fsp.readdir(camera.snapshotDir);
       const jpgFiles = files
         .filter((f) => f.endsWith(".jpg") && f.includes(`_${timeStr}.jpg`))
         .sort();
@@ -742,7 +742,7 @@ async function runStatus() {
 
     // Check timelapses
     try {
-      const files = await fs.readdir(camera.timelapseDir);
+      const files = await fsp.readdir(camera.timelapseDir);
       const timelapses = files.filter(
         (f) => f.startsWith("timelapse") && f.endsWith(".mp4"),
       );
@@ -751,7 +751,7 @@ async function runStatus() {
         totalTimelapses += timelapses.length;
         const timelapseStats = await Promise.all(
           timelapses.map(async (file) => {
-            const stats = await fs.stat(path.join(camera.timelapseDir, file));
+            const stats = await fsp.stat(path.join(camera.timelapseDir, file));
             return { file, mtime: stats.mtime, size: stats.size };
           }),
         );
