@@ -678,11 +678,20 @@ async function runStatus() {
     return;
   }
 
-  const snapshotTime = config.schedule?.fixedTimes?.[0] || "12:00";
-  const [captureHour, captureMinute] = snapshotTime
-    .split(":")
-    .map((n) => parseInt(n, 10));
-  const timeStr = `${String(captureHour).padStart(2, "0")}${String(captureMinute).padStart(2, "0")}`;
+  // Label counts with the capture time only when there is exactly one
+  const fixedTimes = config.schedule?.fixedTimes || [];
+  const singleTime =
+    (config.schedule?.mode || "fixed-time") === "fixed-time" &&
+    fixedTimes.length === 1
+      ? fixedTimes[0]
+      : null;
+  // Snapshot files name the slot as HHMM, so "9:00" is "0900"
+  const singleSlot = singleTime
+    ? singleTime
+        .split(":")
+        .map((n) => String(parseInt(n, 10)).padStart(2, "0"))
+        .join("")
+    : null;
 
   // Show per-camera status
   console.log(`\n📷 Cameras (${cameras.length} configured):`);
@@ -699,9 +708,9 @@ async function runStatus() {
 
     // Check snapshots
     try {
-      const files = await fs.readdir(camera.snapshotDir);
+      const files = await fsp.readdir(camera.snapshotDir);
       const jpgFiles = files
-        .filter((f) => f.endsWith(".jpg") && f.includes(`_${timeStr}.jpg`))
+        .filter((f) => /^\d{4}-\d{2}-\d{2}_\d{4}\.jpg$/.test(f))
         .sort();
 
       if (jpgFiles.length > 0) {
@@ -709,11 +718,22 @@ async function runStatus() {
         const firstDate = jpgFiles[0].split("_")[0];
         const lastDate = jpgFiles[jpgFiles.length - 1].split("_")[0];
 
-        console.log(`\n  📸 Snapshots: ${jpgFiles.length} at ${snapshotTime}`);
+        // Other times can be left over from an earlier schedule
+        const scheduled = singleSlot
+          ? jpgFiles.filter((f) => f.endsWith(`_${singleSlot}.jpg`))
+          : jpgFiles;
+        const atTime = scheduled.length;
+        console.log(
+          singleTime && atTime === jpgFiles.length
+            ? `\n  📸 Snapshots: ${atTime} at ${singleTime}`
+            : singleTime
+              ? `\n  📸 Snapshots: ${jpgFiles.length} (${atTime} at ${singleTime})`
+              : `\n  📸 Snapshots: ${jpgFiles.length}`,
+        );
         console.log(`     Range: ${firstDate} to ${lastDate}`);
 
-        // Check for gaps
-        const dates = jpgFiles.map((f) => f.split("_")[0]);
+        // Check for gaps in the scheduled captures
+        const dates = [...new Set(scheduled.map((f) => f.split("_")[0]))];
         const gaps = [];
         for (let i = 1; i < dates.length; i++) {
           const curr = new Date(dates[i]);
@@ -742,16 +762,18 @@ async function runStatus() {
 
     // Check timelapses
     try {
-      const files = await fs.readdir(camera.timelapseDir);
+      const files = await fsp.readdir(camera.timelapseDir);
       const timelapses = files.filter(
-        (f) => f.startsWith("timelapse") && f.endsWith(".mp4"),
+        (f) =>
+          (f.startsWith("timelapse_") || f.startsWith("full-timelapse_")) &&
+          f.endsWith(".mp4"),
       );
 
       if (timelapses.length > 0) {
         totalTimelapses += timelapses.length;
         const timelapseStats = await Promise.all(
           timelapses.map(async (file) => {
-            const stats = await fs.stat(path.join(camera.timelapseDir, file));
+            const stats = await fsp.stat(path.join(camera.timelapseDir, file));
             return { file, mtime: stats.mtime, size: stats.size };
           }),
         );
@@ -764,10 +786,10 @@ async function runStatus() {
         console.log(`     Latest: ${latest.file} (${sizeMB}MB)`);
 
         const match = latest.file.match(
-          /_(\d{2}h\d{2})_(\d{4}-\d{2}-\d{2})_to_(\d{4}-\d{2}-\d{2})/,
+          /_(\d{4}-\d{2}-\d{2})_to_(\d{4}-\d{2}-\d{2})\.mp4$/,
         );
         if (match) {
-          const [, , startDate, endDate] = match;
+          const [, startDate, endDate] = match;
           const start = new Date(startDate);
           const end = new Date(endDate);
           const days = Math.floor((end - start) / (1000 * 60 * 60 * 24)) + 1;

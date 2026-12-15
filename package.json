@@ -1,6 +1,6 @@
 {
   "name": "lawn-lapse",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Capture daily snapshots from UniFi Protect camera and create time-lapse videos",
   "type": "module",
   "bin": {
@@ -24,14 +24,11 @@
   "dependencies": {
     "@inquirer/prompts": "^8.1.0",
     "suncalc": "^2.1.1",
-    "unifi-protect": "^5.3.1"
+    "unifi-protect": "^5.7.3"
   },
   "devDependencies": {
     "eslint": "^10.11.0",
     "prettier": "^3.9.9"
-  },
-  "overrides": {
-    "undici": "^8.14.1"
   },
   "engines": {
     "node": ">=22.20.0"

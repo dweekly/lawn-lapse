@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-15
+
+### Fixed
+
+- **`lawn status` showed "Directory not accessible"** for every camera since 0.4.x, even when snapshots and videos existed; it now reports snapshot counts, gaps and the latest timelapse again, counting every capture slot (interval and sunrise schedules included, with the scheduled time's share shown separately when older snapshots are present) and `full-timelapse_*` videos
+- **Security**: `unifi-protect` 5.7.3 or later is now required, which pins the patched `undici` 8.14.1, so `npm install -g` gets it too; the `undici` override is no longer needed and is removed. Clears advisories including a TLS certificate-validation bypass
+
+### Development
+
+- `cross-spawn` and `minimatch` (via ESLint) updated past their advisories
+
 ## [0.5.0] - 2026-10-12
 
 ### Changed
@@ -251,7 +262,8 @@ This is the first public release of UniFi Protect Lawn Lapse after refactoring f
 - Gap detection in snapshot sequences
 - Cookie expiration tracking
 
-[Unreleased]: https://github.com/dweekly/lawn-lapse/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/dweekly/lawn-lapse/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/dweekly/lawn-lapse/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/dweekly/lawn-lapse/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/dweekly/lawn-lapse/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/dweekly/lawn-lapse/compare/v0.4.0...v0.4.1
